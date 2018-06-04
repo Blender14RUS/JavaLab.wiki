@@ -201,9 +201,9 @@ We know that using ServletContext, we can create an attribute with application s
 If you application has a single entry point (user login), then you can do it in the first servlet request but if we have multiple entry points then doing it everywhere will result in a lot of code redundancy. Also if database is down or not configured properly, we won’t know until first client request comes to server. To handle these scenario, servlet API provides Listener interfaces that we can implement and configure to listen to an event and do certain operations.
 
 ### How to handle exceptions thrown by application with another servlet?
-If you notice, doGet() and doPost() methods throw ServletException and IOException. Since browser understand only HTML, when our application throw exception, servlet container processes the exception and generate a HTML response. Same goes with other error codes like 404, 403 etc.
+If you notice, doGet() and doPost() methods throw ServletException and IOException. Since browser understand only HTML, when our application throw exception, servlet container processes the exception and generate a HTML response. Same goes with other error codes like 404, 403 etc.   
 
-Servlet API provides support for custom Exception and Error Handler servlets that we can configure in deployment descriptor, the whole purpose of these servlets are to handle the Exception or Error raised by application and send HTML response that is useful for the user. We can provide link to application home page or some details to let user know what went wrong.
+Servlet API provides support for custom Exception and Error Handler servlets that we can configure in deployment descriptor, the whole purpose of these servlets are to handle the Exception or Error raised by application and send HTML response that is useful for the user. We can provide link to application home page or some details to let user know what went wrong.   
 
 We can configure them in `web.xml` like below:   
 >     <error-page>
@@ -214,3 +214,26 @@ We can configure them in `web.xml` like below:
 >         <exception-type>javax.servlet.ServletException</exception-type>
 >         <location>/AppExceptionHandler</location>
 >     </error-page>
+
+### What is a deployment descriptor?
+Deployment descriptor is a configuration file for the web application and it’s name is web.xml and it resides in WEB-INF directory. Servlet container use this file to configure web application servlets, servlet config params, context init params, filters, listeners, welcome pages and error handlers.
+
+With servlet 3.0 annotations, we can remove a lot of clutter from web.xml by configuring servlets, filters and listeners using annotations.
+
+### How to make sure a servlet is loaded at the application startup?
+Usually servlet container loads a servlet on the first client request but sometimes when the servlet is heavy and takes time to loads, we might want to load it on application startup. We can use load-on-startup element with servlet configuration in `web.xml` file or use WebServlet annotation loadOnStartup variable to tell container to load the servlet on system startup.   
+>     <servlet>
+>         <servlet-name>foo</servlet-name>
+>         <servlet-class>com.foo.servlets.Foo</servlet-class>
+>         <load-on-startup>5</load-on-startup>
+>     </servlet>
+The load-on-startup value should be int, if it’s 0 or negative integer then servlet container will load the servlet based on client requests and requirement but if it’s positive, then container will load it on application startup.   
+
+If there are multiple servlets with load-on-startup value as 1,2,3 then lower integer value servlet will be loaded first.
+
+### How to get the actual path of servlet in server?
+We can use following code snippet to get the actual path of the servlet in file system.   
+`getServletContext().getServerInfo()`
+
+### Write a servlet to upload file on server.
+File Upload and Download and common tasks in a java web application. Unfortunately Servlet API doesn’t provide easy methods to upload file on server, so we can use Apache FileUpload jar to make our life easier.
