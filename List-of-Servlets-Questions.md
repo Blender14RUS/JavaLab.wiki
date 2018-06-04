@@ -173,3 +173,44 @@ HttpServletRequest getCookies() method is provided to get the array of Cookies f
 
 Similarly HttpServletResponse addCookie(Cookie c) method is provided to attach cookie in response header, there are no getter methods for cookie.
 
+### How to notify an object in session when session is invalidated or timed-out?
+If we have to make sure an object gets notified when session is destroyed, the object should implement `javax.servlet.http.HttpSessionBindingListener` interface. This interface defines two callback methods – valueBound() and valueUnbound() that we can define to implement processing logic when the object is added as attribute to the session and when session is destroyed.
+
+### What is the difference between encodeRedirectUrl and encodeURL?
+HttpServletResponse provide method to encode URL in HTML hyperlinks so that the special characters and white spaces are escaped and append session id to the URL. It behaves similar to URLEncoder encode method with additional process to append jsessionid parameter at the end of the URL.   
+
+However HttpServletResponse encodeRedirectUrl() method is used specially for encode the redirect URL in response.   
+
+So when we are providing URL rewriting support, for hyperlinks in HTML response, we should use encodeURL() method whereas for redirect URL we should use encodeRedirectUrl() method.
+
+### Why do we have servlet filters?
+Servlet Filters are pluggable java components that we can use to intercept and process requests before they are sent to servlets and response after servlet code is finished and before container sends the response back to the client.   
+Some common tasks that we can do with filters are:
+1. Logging request parameters to log files.
+1. Authentication and autherization of request for resources.
+1. Formatting of request body or header before sending it to servlet.
+1. Compressing the response data sent to the client.
+1. Alter response by adding some cookies, header information etc.
+
+### What is the effective way to make sure all the servlets are accessible only when user has a valid session?
+We know that servlet filters can be used to intercept request between servlet container and servlet, we can utilize it to create authentication filter and check if request contains a valid session or not.
+
+### Why do we have servlet listeners?
+We know that using ServletContext, we can create an attribute with application scope that all other servlets can access but we can initialize ServletContext init parameters as String only in deployment descriptor (web.xml). What if our application is database oriented and we want to set an attribute in ServletContext for Database Connection.
+
+If you application has a single entry point (user login), then you can do it in the first servlet request but if we have multiple entry points then doing it everywhere will result in a lot of code redundancy. Also if database is down or not configured properly, we won’t know until first client request comes to server. To handle these scenario, servlet API provides Listener interfaces that we can implement and configure to listen to an event and do certain operations.
+
+### How to handle exceptions thrown by application with another servlet?
+If you notice, doGet() and doPost() methods throw ServletException and IOException. Since browser understand only HTML, when our application throw exception, servlet container processes the exception and generate a HTML response. Same goes with other error codes like 404, 403 etc.
+
+Servlet API provides support for custom Exception and Error Handler servlets that we can configure in deployment descriptor, the whole purpose of these servlets are to handle the Exception or Error raised by application and send HTML response that is useful for the user. We can provide link to application home page or some details to let user know what went wrong.
+
+We can configure them in `web.xml` like below:   
+>     <error-page>
+>         <error-code>404</error-code>
+>         <location>/AppExceptionHandler</location>
+>     </error-page>
+>     <error-page>
+>         <exception-type>javax.servlet.ServletException</exception-type>
+>         <location>/AppExceptionHandler</location>
+>     </error-page>
