@@ -1,10 +1,12 @@
 ### What is different between web server and applicati on server?
 A web server responsibility is to handler HTTP requests from client browsers and respond with HTML response. A web server understands HTTP language and runs on HTTP protocol.  
 Apache Web Server is kind of a web server and then we have specific containers that can execute servlets and JSPs known as servlet container, for example Tomcat.  
+
 Application Servers provide additional features such as Enterprise JavaBeans support, JMS Messaging support, Transaction Management etc. So we can say that Application server is a web server with additional functionalities to help developers with enterprise applications.  
 
 ### Which HTTP method is non-idempotent?
 A HTTP method is said to be idempotent if it returns the same result every time. HTTP methods GET, PUT, DELETE, HEAD, and OPTIONS are idempotent method and we should implement our application to make sure these methods always return same result. HTTP method POST is non-idempotent method and we should use post method when implementing something that changes with every request.   
+
 For example, to access an HTML page or image, we should use GET because it will always return the same object but if we have to save customer information to database, we should use POST method. Idempotent methods are also known as safe methods and we don’t care about the repetitive request from the client for safe methods.
 
 ### What is the difference between GET and POST method?
@@ -25,8 +27,10 @@ Java Web Applications are packaged as Web Archive (WAR) and it has a defined str
 
 ### What is a servlet?
 Java Servlet is server side technologies to extend the capability of web servers by providing support for dynamic response and data persistence.   
+
 The javax.servlet and javax.servlet.http packages provide interfaces and classes for writing our own servlets.
 All servlets must implement the javax.servlet.Servlet interface, which defines servlet lifecycle methods. When implementing a generic service, we can extend the GenericServlet class provided with the Java Servlet API. The HttpServlet class provides methods, such as doGet() and doPost(), for handling HTTP-specific services.   
+
 Most of the times, web applications are accessed using HTTP protocol and thats why we mostly extend HttpServlet class. Servlet API hierarchy is shown in below image.   
 ![](https://i.imgur.com/SMOKpk5.png)
 
@@ -50,6 +54,7 @@ Servlet containers are also known as web container, for example Tomcat. Some of 
 
 ### What is ServletContext object?
 `javax.servlet.ServletContext` interface provides access to web application parameters to the servlet. The ServletContext is unique object and available to all the servlets in the web application. When we want some init parameters to be available to multiple or all of the servlets in the web application, we can use ServletContext object and define parameters in web.xml using <context-param> element. We can get the ServletContext object via the _getServletContext()_ method of ServletConfig. Servlet containers may also provide context objects that are unique to a group of servlets and which is tied to a specific portion of the URL path namespace of the host.   
+
 ServletContext is enhanced in Servlet Specs 3 to introduce methods through which we can programmatically add Listeners and Filters and Servlet to the application. It also provides some utility methods such as _getMimeType()_, _getResourceAsStream()_ etc.
 
 ### What is difference between ServletConfig and ServletContext?
@@ -60,6 +65,7 @@ Some of the differences between ServletConfig and ServletContext are:
 
 ### What is Request Dispatcher?
 RequestDispatcher interface is used to forward the request to another resource that can be HTML, JSP or another servlet in same application. We can also use this to include the content of another resource to the response. This interface is used for inter-servlet communication in the same context.   
+
 There are two methods defined in this interface:   
 1. void forward(ServletRequest request, ServletResponse response) – forwards the request from a servlet to another resource (servlet, JSP file, or HTML file) on the server.
 1. void include(ServletRequest request, ServletResponse response) – includes the content of a resource (servlet, JSP page, HTML file) in the response.
@@ -68,6 +74,7 @@ We can get RequestDispatcher in a servlet using ServletContext getRequestDispatc
 
 ### What is difference between PrintWriter and ServletOutputStream?
 PrintWriter is a character-stream class whereas ServletOutputStream is a byte-stream class. We can use PrintWriter to write character based information such as character array and String to the response whereas we can use ServletOutputStream to write byte array data to the response.   
+
 We can use ServletResponse getWriter() to get the PrintWriter instance whereas we can use ServletResponse getOutputStream() method to get the ServletOutputStream object reference.
 
 ### Can we get PrintWriter and ServletOutputStream both in a servlet?
@@ -97,11 +104,13 @@ When we want to invoke another servlet from a servlet service methods, we use in
 ### Are Servlets Thread Safe? How to achieve thread safety in servlets?
 HttpServlet init() method and destroy() method are called only once in servlet life cycle, so we don’t need to worry about their synchronization. But service methods such as doGet() or doPost() are getting called in every client request and since servlet uses multithreading, we should provide thread safety in these methods.    
 If there are any local variables in service methods, we don’t need to worry about their thread safety because they are specific to each thread but if we have a shared resource then we can use synchronization to achieve thread safety in servlets when working with shared resources.    
+
 The thread safety mechanisms are similar to thread safety in standalone java application
 
 ### What is servlet attributes and their scope?
 Servlet attributes are used for inter-servlet communication, we can set, get and remove attributes in web application. There are three scopes for servlet attributes – request scope, session scope and application scope.   
 ServletRequest, HttpSession and ServletContext interfaces provide methods to get/set/remove attributes from request, session and application scope respectively.   
+
 Servlet attributes are different from init parameters defined in web.xml for ServletConfig or ServletContext.
 
 ### How do we call one servlet from another servlet?
@@ -151,11 +160,15 @@ Some of the common ways of session management in servlets are:
 ### What is URL Rewriting?
 We can use HttpSession for session management in servlets but it works with Cookies and we can disable the cookie in client browser. Servlet API provides support for URL rewriting that we can use to manage session in this case.   
 The best part is that from coding point of view, it’s very easy to use and involves one step – encoding the URL. Another good thing with Servlet URL Encoding is that it’s a fallback approach and it kicks in only if browser cookies are disabled.   
+
 We can encode URL with HttpServletResponse encodeURL() method and if we have to redirect the request to another resource and we want to provide session information, we can use encodeRedirectURL() method.
 
 ### How does Cookies work in Servlets?
 Cookies are used a lot in web client-server communication, it’s not something specific to java. Cookies are text data sent by server to the client and it gets saved at the client local machine.   
+
 Servlet API provides cookies support through `javax.servlet.http.Cookie` class that implements Serializable and Cloneable interfaces.   
+
 HttpServletRequest getCookies() method is provided to get the array of Cookies from request, since there is no point of adding Cookie to request, there are no methods to set or add cookie to request.   
+
 Similarly HttpServletResponse addCookie(Cookie c) method is provided to attach cookie in response header, there are no getter methods for cookie.
 
