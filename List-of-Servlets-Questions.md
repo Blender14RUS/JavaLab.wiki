@@ -237,3 +237,31 @@ We can use following code snippet to get the actual path of the servlet in file 
 
 ### Write a servlet to upload file on server.
 File Upload and Download and common tasks in a java web application. Unfortunately Servlet API doesn’t provide easy methods to upload file on server, so we can use Apache FileUpload jar to make our life easier.
+
+Please read [File Upload Servlet](https://www.journaldev.com/1964/servlet-upload-file-download-example) post that provide all the necessary details with example program to upload and download file using servlets.
+
+### How do we go with database connection and log4j integration in servlet?
+If you work with database connection a lot in your web application, its best to initialize it in a servlet context listener and set it as a context attribute for other servlets to use.
+
+Integrating Log4j is also very easy in web applications, all we need is a log4j configuration XML or property file and then configure it in a servlet context listener.
+
+### How to get the IP address of client in servlet?
+We can use `request.getRemoteAddr()` to get the client IP address in servlet.
+
+### What are important features of Servlet 3?
+Servlet Specs 3.0 was a major release and some of the important features are:   
+1. **Servlet Annotations:** Prior to Servlet 3, all the servlet mapping and it’s init parameters were used to defined in web.xml, this was not convenient and more error prone when number of servlets are huge in an application.   
+Servlet 3 introduced use of java annotations to define a servlet, filter and listener servlets and init parameters. Some of the important Servlet API annotations are WebServlet, WebInitParam, WebFilter and WebListener. Read more about them at Servlet 3 annotations.
+1. **Web Fragments:** Prior to servlet specs 3.0, all the web application configurations are required to be present in the web.xml that makes it cluttered with lot of elements and chances of error increases. So servlet 3 specs introduced web fragments where we can have multiple modules in a single web application, all these modules should have web-fragment.xml file in META-INF directory. We can include all the elements of web.xml inside the web-fragment.xml too. This helps us in dividing our web application into separate modules that are included as JAR file in the web application lib directory.
+1. **Adding Web Components dynamically:** We can use ServletContext object to add servlets, filters and listeners programmatically. This helps us in building dynamic system where we are loading a component only if we need it. These methods are addServlet(), addFilter() and addListener() defined in the servlet context object.
+1. **Asynchronous Processing:** Asynchronous support was added to delegate the request processing to another thread rather than keeping the servlet thread busy. It can increase the throughput performance of the application. 
+
+### What are different ways for servlet authentication?
+Servlet Container provides different ways of login based servlet authentication:
+1. **HTTP Basic Authentication**
+1. **HTTP Digest Authentication**
+1. **HTTPS Authentication**
+1. **Form Based Login:** A standard HTML form for authentication, advantage is that we can change the login page layout as our application requirements rather than using HTTP built-in login mechanisms.
+
+### How can we achieve transport layer security for our web application?
+We can configure our servlet container to use SSL for message communication over the network. To configure SSL on Tomcat, we need a digital certificate that can be created using Java keytool for development environment. For production environment, you should get the digital certificate from SSL certificate providers, for example, Verisign or Entrust.
