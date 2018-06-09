@@ -28,3 +28,13 @@ https://www.youtube.com/watch?v=_0c9Fd9FacU
 
 Статья про lambda / closure в Java:   
 https://www.ibm.com/developerworks/library/j-java8idioms10/index.html 
+
+Шпаргалка по Stream-API
+https://habr.com/company/luxoft/blog/270383 (edited)
+
+Через тернии к лямбдам (Куксенко + Шипилев):   
+https://youtu.be/kxgo7Y4cdA8    
+https://youtu.be/JRBWBJ6S4aU    
+Stream-API (Куксенко):   
+https://youtu.be/O8oN4KSZEXE   
+https://youtu.be/i0Jr2l3jrDA    
