@@ -47,3 +47,103 @@ The Spring IoC is responsible for creating the objects,managing them (with depen
 ### What are the benefits of IOC?
 IOC or dependency injection minimizes the amount of code in an application. It makes easy to test applications, since no singletons or JNDI lookup mechanisms are required in unit tests. Loose coupling is promoted with minimal effort and least intrusive mechanism. IOC containers support eager instantiation and lazy loading of services.
 
+### What are the common implementations of the ApplicationContext?
+The **FileSystemXmlApplicationContext **container loads the definitions of the beans from an XML file. The full path of the XML bean configuration file must be provided to the constructor.
+The **ClassPathXmlApplicationContext **container also loads the definitions of the beans from an XML file. Here, you need to set `CLASSPATH` properly because this container will look bean configuration XML file in `CLASSPATH`.
+The **WebXmlApplicationContext**: container loads the XML file with definitions of all beans from within a web application.
+
+### What is the difference between Bean Factory and ApplicationContext?
+Application contexts provide a means for resolving text messages, a generic way to load file resources (such as images), they can publish events to beans that are registered as listeners. In addition, operations on the container or beans in the container, which have to be handled in a programmatic fashion with a bean factory, can be handled declaratively in an application context. The application context implements `MessageSource`, an interface used to obtain localized messages, with the actual implementation being pluggable.
+
+### What does a Spring application look like?
+* An interface that defines the functions.
+* The implementation that contains properties, its setter and getter methods, functions etc.,
+* Spring AOP
+* The Spring configuration XML file.
+* Client program that uses the function
+
+## Dependency Injection
+### What is Dependency Injection in Spring?
+Dependency Injection, an aspect of Inversion of Control (IoC), is a general concept, and it can be expressed in many different ways.This concept says that you do not create your objects but describe how they should be created. You don’t directly connect your components and services together in code but describe which services are needed by which components in a configuration file. A container (the IOC container) is then responsible for hooking it all up.
+
+### What are the different types of IoC (dependency injection)?
+* **Constructor-based dependency injection:** Constructor-based DI is accomplished when the container invokes a class constructor with a number of arguments, each representing a dependency on other class.
+* **Setter-based dependency injection:** Setter-based DI is accomplished by the container calling setter methods on your beans after invoking a no-argument constructor or no-argument static factory method to instantiate your bean.
+
+### Which DI would you suggest Constructor-based or setter-based DI?
+You can use both Constructor-based and Setter-based Dependency Injection. The best solution is using constructor arguments for mandatory dependencies and setters for optional dependencies.
+
+## Spring Beans
+### What are Spring beans?
+The Spring Beans are Java Objects that form the backbone of a Spring application. They are instantiated, assembled, and managed by the Spring IoC container. These beans are created with the configuration metadata that is supplied to the container, for example, in the form of XML `<bean/>` definitions.
+
+Beans defined in spring framework are singleton beans. There is an attribute in bean tag named `"singleton"` if specified true then bean becomes singleton and if set to false then the bean becomes a prototype bean. By default it is set to true. So, all the beans in spring framework are by default singleton beans.
+
+### What does a Spring Bean definition contain?
+A Spring Bean definition contains all configuration metadata which is needed for the container to know how to create a bean, its lifecycle details and its dependencies.
+
+### How do you provide configuration metadata to the Spring Container?
+There are three important methods to provide configuration metadata to the Spring Container:
+* XML based configuration file.
+* Annotation-based configuration
+* Java-based configuration
+
+### How do you define the scope of a bean?
+When defining a `<bean>` in Spring, we can also declare a scope for the bean. It can be defined through the `scope` attribute in the bean definition. For example, when Spring has to produce a new bean instance each time one is needed, the bean’s `scope` attribute to be `prototype`. On the other hand, when the same instance of a bean must be returned by Spring every time it is needed, the the bean `scope` attribute must be set to `singleton`.
+
+### Explain the bean scopes supported by Spring
+There are five scoped provided by the Spring Framework supports following five scopes:
+* In **singleton **scope, Spring scopes the bean definition to a single instance per Spring IoC container.
+* In **prototype **scope, a single bean definition has any number of object instances.
+* In **request **scope, a bean is defined to an HTTP request. This scope is valid only in a web-aware Spring ApplicationContext.
+* In **session **scope, a bean definition is scoped to an HTTP session. This scope is also valid only in a web-aware Spring ApplicationContext.
+* In **global-session** scope, a bean definition is scoped to a global HTTP session. This is also a case used in a web-aware Spring ApplicationContext.
+The default scope of a Spring Bean is `Singleton`.
+
+### Are Singleton beans thread safe in Spring Framework?
+No, singleton beans are not thread-safe in Spring framework.
+
+### Explain Bean lifecycle in Spring framework
+* The spring container finds the bean’s definition from the XML file and instantiates the bean.
+* Spring populates all of the properties as specified in the bean definition (DI).
+* If the bean implements `BeanNameAware` interface, spring passes the bean’s id to `setBeanName()` method.
+* If Bean implements `BeanFactoryAware` interface, spring passes the beanfactory to `setBeanFactory()` method.
+* If there are any bean `BeanPostProcessors` associated with the bean, Spring calls `postProcesserBeforeInitialization()` method.
+* If the bean implements `IntializingBean`, its `afterPropertySet()` method is called. If the bean has init method declaration, the specified initialization method is called.
+* If there are any BeanPostProcessors associated with the bean, their postProcessAfterInitialization() methods will be called.
+* If the bean implements `DisposableBean`, it will call the `destroy()` method.
+
+### Which are the important beans lifecycle methods? Can you override them?
+There are two important bean lifecycle methods. The first one is `setup` which is called when the bean is loaded in to the container. The second method is the `teardown` method which is called when the bean is unloaded from the container.
+The `bean` tag has two important attributes (`init-method` and `destroy-method`) with which you can define your own custom initialization and destroy methods. There are also the correspondive annotations(`@PostConstruct` and `@PreDestroy`).
+
+### What are inner beans in Spring?
+When a bean is only used as a property of another bean it can be declared as an inner bean. Spring’s XML-based configuration metadata provides the use of `<bean/>` element inside the `<property/>` or `<constructor-arg/>` elements of a bean definition, in order to define the so-called inner bean. Inner beans are always anonymous and they are always scoped as prototypes.
+
+### How can you inject a Java Collection in Spring?
+Spring offers the following types of collection configuration elements:
+The `<list>` type is used for injecting a list of values, in the case that duplicates are allowed.
+The `<set>` type is used for wiring a set of values but without any duplicates.
+The `<map>` type is used to inject a collection of name-value pairs where name and value can be of any type.
+The `<props>` type can be used to inject a collection of name-value pairs where the name and value are both Strings.
+
+### What is bean wiring?
+Wiring, or else bean wiring is the case when beans are combined together within the Spring container. When wiring beans, the Spring container needs to know what beans are needed and how the container should use dependency injection to tie them together.
+
+### What is bean auto wiring?
+The Spring container is able to autowire relationships between collaborating beans. This means that it is possible to automatically let Spring resolve collaborators (other beans) for a bean by inspecting the contents of the `BeanFactory` without using `<constructor-arg>` and `<property>` elements.
+
+### Explain different modes of auto wiring?
+The autowiring functionality has five modes which can be used to instruct Spring container to use autowiring for dependency injection:
+* **no:** This is default setting. Explicit bean reference should be used for wiring.
+* **byName:** When autowiring byName, the Spring container looks at the properties of the beans on which autowire attribute is set to byName in the XML configuration file. It then tries to match and wire its properties with the beans defined by the same names in the configuration file.
+* **byType:** When autowiring by datatype, the Spring container looks at the properties of the beans on which autowire attribute is set to byType in the XML configuration file. It then tries to match and wire a property if its type matches with exactly one of the beans name in configuration file. If more than one such beans exist, a fatal exception is thrown.
+* **constructor:** This mode is similar to byType, but type applies to constructor arguments. If there is not exactly one bean of the constructor argument type in the container, a fatal error is raised.
+* **autodetect:** Spring first tries to wire using autowire by constructor, if it does not work, Spring tries to autowire by byType.
+
+### Are there limitations with autowiring?
+Limitations of autowiring are:
+* **Overriding:** You can still specify dependencies using `<constructor-arg>` and `<property>` settings which will always override autowiring.
+* **Primitive data types:** You cannot autowire simple properties such as primitives, Strings, and Classes.
+* **Confusing nature:** Autowiring is less exact than explicit wiring, so if possible prefer using explicit wiring.
+
