@@ -147,3 +147,138 @@ Limitations of autowiring are:
 * **Primitive data types:** You cannot autowire simple properties such as primitives, Strings, and Classes.
 * **Confusing nature:** Autowiring is less exact than explicit wiring, so if possible prefer using explicit wiring.
 
+### Can you inject null and empty string values in Spring?
+Yes, you can.
+
+## Spring Annotations
+### What is Spring Java-Based Configuration? Give some annotation example.
+Java based configuration option enables you to write most of your Spring configuration without XML but with the help of few Java-based annotations.
+An example is the `@Configuration` annotation, that indicates that the class can be used by the Spring IoC container as a source of bean definitions. Another example is the `@Bean` annotated method that will return an object that should be registered as a bean in the Spring application context.
+
+### What is Annotation-based container configuration?
+An alternative to XML setups is provided by annotation-based configuration which relies on the bytecode metadata for wiring up components instead of angle-bracket declarations. Instead of using XML to describe a bean wiring, the developer moves the configuration into the component class itself by using annotations on the relevant class, method, or field declaration.
+
+### How do you turn on annotation wiring?
+Annotation wiring is not turned on in the Spring container by default. In order to use annotation based wiring we must enable it in our Spring configuration file by configuring `<context:annotation-config/>` element.
+
+### @Required annotation
+This annotation simply indicates that the affected bean property must be populated at configuration time, through an explicit property value in a bean definition or through autowiring. The container throws `BeanInitializationException` if the affected bean property has not been populated.
+
+### @Autowired annotation
+The `@Autowired` annotation provides more fine-grained control over where and how autowiring should be accomplished. It can be used to autowire bean on the setter method just like `@Required` annotation, on the constructor, on a property or pn methods with arbitrary names and/or multiple arguments.
+
+### @Qualifier annotation
+When there are more than one beans of the same type and only one is needed to be wired with a property, the `@Qualifier` annotation is used along with `@Autowired` annotation to remove the confusion by specifying which exact bean will be wired.
+
+## Spring Data Access
+### How can JDBC be used more efficiently in the Spring framework?
+When using the Spring JDBC framework the burden of resource management and error handling is reduced. So developers only need to write the statements and queries to get the data to and from the database. JDBC can be used more efficiently with the help of a template class provided by Spring framework, which is the `JdbcTemplate`.
+
+### JdbcTemplate
+`JdbcTemplate` class provides many convenience methods for doing things such as converting database data into primitives or objects, executing prepared and callable statements, and providing custom database error handling.
+
+### Spring DAO support
+The Data Access Object (DAO) support in Spring is aimed at making it easy to work with data access technologies like JDBC, Hibernate or JDO in a consistent way. This allows us to switch between the persistence technologies fairly easily and to code without worrying about catching exceptions that are specific to each technology.
+
+### What are the ways to access Hibernate by using Spring?
+There are two ways to access Hibernate with Spring:
+* Inversion of Control with a Hibernate Template and Callback.
+* Extending `HibernateDAOSupport` and Applying an AOP Interceptor node.
+
+### ORM’s Spring support
+Spring supports the following ORM’s:
+1. Hibernate
+1. iBatis
+1. JPA (Java Persistence API)
+1. TopLink
+1. JDO (Java Data Objects)
+1. OJB
+
+### How can we integrate Spring and Hibernate using HibernateDaoSupport?
+Use Spring’s `SessionFactory` called `LocalSessionFactory`. The integration process is of 3 steps:
+* Configure the Hibernate SessionFactory
+* Extend a DAO Implementation from `HibernateDaoSupport`
+* Wire in Transaction Support with AOP
+
+### Types of the transaction management Spring support
+Spring supports two types of transaction management:
+* **Programmatic transaction management:** This means that you have managed the transaction with the help of programming. That gives you extreme flexibility, but it is difficult to maintain.
+* **Declarative transaction management:** This means you separate transaction management from the business code. You only use annotations or XML based configuration to manage the transactions.
+
+### What are the benefits of the Spring Framework’s transaction management?
+* It provides a consistent programming model across different transaction APIs such as JTA, JDBC, Hibernate, JPA, and JDO.
+* It provides a simpler API for programmatic transaction management than a number of complex transaction APIs such as JTA.
+* It supports declarative transaction management.
+* It integrates very well with Spring’s various data access abstractions.
+
+### Which Transaction management type is more preferable?
+Most users of the Spring Framework choose declarative transaction management because it is the option with the least impact on application code, and hence is most consistent with the ideals of a non-invasive lightweight container. Declarative transaction management is preferable over programmatic transaction management though it is less flexible than programmatic transaction management, which allows you to control transactions through your code.
+
+## Spring Aspect Oriented Programming (AOP)
+### Explain AOP
+Aspect-oriented programming, or AOP, is a programming technique that allows programmers to modularize crosscutting concerns, or behavior that cuts across the typical divisions of responsibility, such as logging and transaction management.
+
+### Aspect
+The core construct of AOP is the aspect, which encapsulates behaviors affecting multiple classes into reusable modules. It ia a module which has a set of APIs providing cross-cutting requirements. For example, a logging module would be called AOP aspect for logging. An application can have any number of aspects depending on the requirement. In Spring AOP, aspects are implemented using regular classes annotated with the @Aspect annotation (`@AspectJ` style).
+
+### What is the difference between concern and cross-cutting concern in Spring AOP
+The Concern is behavior we want to have in a module of an application. A Concern may be defined as a functionality we want to implement.
+The cross-cutting concern is a concern which is applicable throughout the application and it affects the entire application. For example, logging, security and data transfer are the concerns which are needed in almost every module of an application, hence they are cross-cutting concerns.
+
+### Join point
+The join point represents a point in an application where we can plug-in an AOP aspect. It is the actual place in the application where an action will be taken using Spring AOP framework.
+
+### Advice
+The advice is the actual action that will be taken either before or after the method execution. This is actual piece of code that is invoked during the program execution by the Spring AOP framework.
+Spring aspects can work with five kinds of advice:
+* **before:** Run advice before the a method execution.
+* **after:** Run advice after the a method execution regardless of its outcome.
+* **after-returning:** Run advice after the a method execution only if method completes successfully.
+* **after-throwing:** Run advice after the a method execution only if method exits by throwing an exception.
+* **around:** Run advice before and after the advised method is invoked.
+
+### Pointcut
+The pointcut is a set of one or more joinpoints where an advice should be executed. You can specify pointcuts using expressions or patterns.
+
+### What is Introduction?
+An Introduction allows us to add new methods or attributes to existing classes.
+
+### What is Target object?
+The target object is an object being advised by one or more aspects. It will always be a proxy object. It is also referred to as the advised object.
+
+### What is a Proxy?
+A proxy is an object that is created after applying advice to a target object. When you think of client objects the target object and the proxy object are the same.
+
+### What are the different types of AutoProxying?
+* BeanNameAutoProxyCreator
+* DefaultAdvisorAutoProxyCreator
+* Metadata autoproxying
+
+### What is Weaving? What are the different points where weaving can be applied?
+Weaving is the process of linking aspects with other application types or objects to create an advised object.
+Weaving can be done at compile time, at load time, or at runtime.
+
+### Explain XML Schema-based aspect implementation?
+In this implementation case, aspects are implemented using regular classes along with XML based configuration.
+
+### Explain annotation-based (@AspectJ based) aspect implementation
+This implementation case (`@AspectJ based implementation) refers to a style of declaring aspects as regular Java classes annotated with Java 5 annotations.
+
+## Spring Model View Controller (MVC)
+### What is Spring MVC framework?
+Spring comes with a full-featured MVC framework for building web applications. Although Spring can easily be integrated with other MVC frameworks, such as Struts, Spring’s MVC framework uses IoC to provide a clean separation of controller logic from business objects. It also allows to declaratively bind request parameters to business objects.
+
+### DispatcherServlet
+The Spring Web MVC framework is designed around a `DispatcherServlet` that handles all the HTTP requests and responses.
+
+### WebApplicationContext
+The `WebApplicationContext` is an extension of the plain `ApplicationContext` that has some extra features necessary for web applications. It differs from a normal `ApplicationContext` in that it is capable of resolving themes, and that it knows which servlet it is associated with.
+
+### What is Controller in Spring MVC framework?
+Controllers provide access to the application behavior that you typically define through a service interface. Controllers interpret user input and transform it into a model that is represented to the user by the view. Spring implements a controller in a very abstract way, which enables you to create a wide variety of controllers.
+
+### @Controller annotation
+The `@Controller` annotation indicates that a particular class serves the role of a controller. Spring does not require you to extend any controller base class or reference the Servlet API.
+
+### @RequestMapping annotation
+`@RequestMapping` annotation is used to map a URL to either an entire class or a particular handler method.
